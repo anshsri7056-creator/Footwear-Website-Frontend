@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AS BRAND | Sneakers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<header id="nav">
+  <a href="#hero" class="logo">AS<span>BRAND</span></a>
+  <nav id="links" aria-label="Main">
+    <a href="#categories">Categories</a><a href="#featured">Featured</a><a href="#shop">Shop</a><a href="#why">Why us</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="icons">
+    <button id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button data-open="wish" aria-label="Wishlist">♡<b id="wc">0</b></button>
+    <button data-open="cart" aria-label="Cart">🛒<b id="cc">0</b></button>
+    <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <div class="hero-text">
+    <h1>Walk in<br>another dimension.</h1>
+    <p>Limited-run sneakers built for gamers, creators and collectors.</p>
+    <a class="btn" href="#shop">Shop sneakers</a>
+  </div>
+  <div class="stage" id="stage"><div class="shoe3d" id="heroShoe"></div></div>
+</section>
+
+<section id="categories" class="sec reveal">
+  <h2>Shop by type</h2>
+  <div class="cats">
+    <button data-cat="Gaming">Gaming</button><button data-cat="Luxury">Luxury</button><button data-cat="Street">Street</button><button data-cat="Running">Running</button>
+  </div>
+</section>
+
+<section id="featured" class="sec reveal">
+  <h2>Featured drops</h2>
+  <div class="carousel" id="carousel"><div class="ring" id="ring"></div></div>
+  <div class="car-ctl"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+</section>
+
+<section id="shop" class="sec">
+  <h2>All sneakers</h2>
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search sneakers" aria-label="Search">
+    <select id="catSel" aria-label="Category"><option value="">All</option><option>Gaming</option><option>Luxury</option><option>Street</option><option>Running</option></select>
+    <select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="rate">Top rated</option></select>
+    <label class="range">Up to <output id="pv">₹20,000</output><input id="price" type="range" min="3000" max="20000" step="500" value="20000"></label>
+  </div>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="offer" class="sec reveal"><div class="offer"><h2>Use code SAVE10</h2><p>10% off your first pair. Ends this month.</p></div></section>
+
+<section id="why" class="sec reveal">
+  <h2>Why AS BRAND</h2>
+  <div class="why"><div><h3>Free shipping</h3><p>On every order above ₹5,000.</p></div><div><h3>30-day returns</h3><p>Worn once and not right? Send them back.</p></div><div><h3>Authentic only</h3><p>Every pair is checked before it ships.</p></div></div>
+</section>
+
+<section id="reviews" class="sec reveal">
+  <h2>What buyers say</h2>
+  <div class="why"><blockquote>Comfortable through 8-hour streams. Neon trim looks unreal.<cite>Aarav, Pune</cite></blockquote><blockquote>Best finish I have seen at this price.<cite>Meera, Bhopal</cite></blockquote><blockquote>Arrived in two days, fit true to size.<cite>Kabir, Delhi</cite></blockquote></div>
+</section>
+
+<section id="news" class="sec reveal">
+  <h2>Get drop alerts</h2>
+  <form id="newsForm" class="inline" novalidate><input type="email" id="newsMail" placeholder="you@email.com" aria-label="Email"><button class="btn">Subscribe</button></form>
+</section>
+
+<section id="contact" class="sec reveal">
+  <h2>Contact</h2>
+  <form id="contactForm" class="form" novalidate>
+    <input id="cn" placeholder="Name" aria-label="Name"><input id="ce" type="email" placeholder="Email" aria-label="Email">
+    <textarea id="cm" rows="4" placeholder="Message" aria-label="Message"></textarea>
+    <p class="err" id="cerr" role="alert"></p><button class="btn">Send message</button>
+  </form>
+</section>
+</main>
+
+<footer><p>© 2026 AS BRAND. All rights reserved.</p></footer>
+<button id="top" aria-label="Back to top">↑</button>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cart" aria-label="Cart" aria-hidden="true">
+  <div class="dh"><h3>Your cart</h3><button data-close aria-label="Close">✕</button></div>
+  <div id="cartItems" class="dbody"></div>
+  <div class="df">
+    <div class="inline"><input id="code" placeholder="Discount code"><button id="applyCode" class="btn sm">Apply</button></div>
+    <p>Subtotal <b id="sub"></b></p><p>Discount <b id="disc"></b></p><p class="tot">Total <b id="tot"></b></p>
+    <button class="btn" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+<aside class="drawer" id="wish" aria-label="Wishlist" aria-hidden="true">
+  <div class="dh"><h3>Wishlist</h3><button data-close aria-label="Close">✕</button></div>
+  <div id="wishItems" class="dbody"></div>
+</aside>
+
+<div class="modal" id="qv" role="dialog" aria-modal="true" aria-hidden="true"><div class="mbox" id="qvBox"></div></div>
+<div class="modal" id="co" role="dialog" aria-modal="true" aria-hidden="true"><div class="mbox">
+  <button class="x" data-close aria-label="Close">✕</button>
+  <form id="coForm" class="form" novalidate>
+    <h3>Checkout</h3>
+    <input id="kn" placeholder="Full name" aria-label="Full name"><input id="ke" type="email" placeholder="Email" aria-label="Email">
+    <textarea id="ka" rows="3" placeholder="Delivery address" aria-label="Address"></textarea>
+    <select id="kp" aria-label="Payment"><option>UPI</option><option>Card</option><option>Cash on delivery</option></select>
+    <p class="err" id="kerr" role="alert"></p><button class="btn">Place order</button>
+  </form>
+  <div id="done" class="done" hidden><div class="tick">✓</div><h3>Order placed</h3><p>Thanks! A confirmation is on its way.</p></div>
+</div></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
